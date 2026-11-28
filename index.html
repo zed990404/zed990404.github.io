@@ -1,429 +1,47 @@
-```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buyong Park | Finance & Risk Management</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                         Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: #1f2937;
-            background: #ffffff;
-        }
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(255,255,255,0.95);
-            border-bottom: 1px solid #e5e7eb;
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 18px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 700;
-            color: #111827;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #4b5563;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #111827;
-        }
-
-        section {
-            max-width: 1100px;
-            margin: auto;
-            padding: 90px 30px;
-        }
-
-        #home {
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero {
-            max-width: 800px;
-        }
-
-        .hero-label {
-            color: #6b7280;
-            font-size: 14px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            font-size: clamp(48px, 7vw, 76px);
-            line-height: 1.05;
-            color: #111827;
-            margin-bottom: 25px;
-        }
-
-        .hero-description {
-            font-size: 21px;
-            color: #4b5563;
-            max-width: 700px;
-        }
-
-        .hero-links {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 11px 20px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            text-decoration: none;
-            color: #111827;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-
-        .button:hover {
-            background: #f3f4f6;
-        }
-
-        .section-title {
-            font-size: 32px;
-            color: #111827;
-            margin-bottom: 35px;
-        }
-
-        .section-subtitle {
-            color: #6b7280;
-            margin-bottom: 30px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .card {
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 25px;
-            background: #ffffff;
-        }
-
-        .card h3 {
-            color: #111827;
-            margin-bottom: 10px;
-            font-size: 19px;
-        }
-
-        .card p {
-            color: #6b7280;
-            font-size: 15px;
-        }
-
-        .research-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px 50px;
-            list-style: none;
-        }
-
-        .research-list li {
-            padding: 12px 0;
-            border-bottom: 1px solid #e5e7eb;
-            color: #374151;
-        }
-
-        .research-list li::before {
-            content: "→";
-            margin-right: 10px;
-            color: #9ca3af;
-        }
-
-        .education-item {
-            border-left: 2px solid #d1d5db;
-            padding-left: 25px;
-            margin-bottom: 30px;
-        }
-
-        .education-item h3 {
-            color: #111827;
-            margin-bottom: 5px;
-        }
-
-        .education-item p {
-            color: #6b7280;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill {
-            border: 1px solid #d1d5db;
-            border-radius: 20px;
-            padding: 7px 15px;
-            font-size: 14px;
-            color: #4b5563;
-        }
-
-        .contact {
-            background: #f9fafb;
-            border-radius: 10px;
-        }
-
-        footer {
-            border-top: 1px solid #e5e7eb;
-            padding: 30px;
-            text-align: center;
-            color: #9ca3af;
-            font-size: 13px;
-        }
-
-        @media (max-width: 700px) {
-            .nav-links {
-                display: none;
-            }
-
-            .grid,
-            .research-list {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 65px 22px;
-            }
-
-            #home {
-                min-height: 75vh;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<nav>
-    <div class="nav-container">
-        <div class="logo">Buyong Park</div>
-
-        <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#cv">CV</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </div>
-</nav>
-
-
-<section id="home">
-    <div class="hero">
-        <div class="hero-label">
-            Finance · Risk Management · Financial Markets
-        </div>
-
-        <h1>Buyong Park</h1>
-
-        <p class="hero-description">
-            Exploring the interaction between financial markets,
-            credit risk, liquidity, and housing finance.
-        </p>
-
-        <div class="hero-links">
-            <a class="button" href="#research">Research Interests</a>
-            <a class="button" href="#about">About Me</a>
-        </div>
-    </div>
-</section>
-
-
-<section id="about">
-    <h2 class="section-title">About</h2>
-
-    <p class="section-subtitle">
-        Academic background and areas of interest.
-    </p>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Academic Background</h3>
-            <p>
-                Background in Real Estate Finance with an interest in
-                financial risk management, credit markets, and
-                macro-financial dynamics.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Current Focus</h3>
-            <p>
-                Studying how credit risk, liquidity conditions,
-                interest rates, and housing finance interact
-                within financial markets.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-
-<section id="research">
-    <h2 class="section-title">Research Interests</h2>
-
-    <p class="section-subtitle">
-        Areas I am particularly interested in studying.
-    </p>
-
-    <ul class="research-list">
-        <li>Mortgage-Backed Securities</li>
-        <li>Credit Risk</li>
-        <li>Liquidity Risk</li>
-        <li>Interest Rate Risk</li>
-        <li>Housing Finance</li>
-        <li>Financial Instability</li>
-        <li>Macroeconomic Liquidity</li>
-        <li>Fixed Income Markets</li>
-    </ul>
-</section>
-
-
-<section id="projects">
-    <h2 class="section-title">Projects</h2>
-
-    <p class="section-subtitle">
-        Selected research questions and analytical projects.
-    </p>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>MBS & Credit Risk</h3>
-            <p>
-                Exploring how structural characteristics of
-                mortgage-backed securities influence credit risk
-                and market pricing.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Liquidity Analysis</h3>
-            <p>
-                Examining the relationship between macroeconomic
-                liquidity conditions, financial markets, and
-                credit spreads.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Housing Finance</h3>
-            <p>
-                Investigating housing debt markets and their
-                implications for financial stability.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Financial Instability</h3>
-            <p>
-                Studying the relationship between leverage,
-                liquidity, asset prices, and financial instability.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-
-<section id="skills">
-    <h2 class="section-title">Skills</h2>
-
-    <div class="skills">
-        <span class="skill">Financial Analysis</span>
-        <span class="skill">Risk Management</span>
-        <span class="skill">Credit Risk</span>
-        <span class="skill">Fixed Income</span>
-        <span class="skill">Quantitative Methods</span>
-        <span class="skill">Financial Markets</span>
-        <span class="skill">Housing Finance</span>
-        <span class="skill">Macroeconomic Analysis</span>
-    </div>
-</section>
-
-
-<section id="cv">
-    <h2 class="section-title">CV</h2>
-
-    <p class="section-subtitle">
-        Curriculum Vitae
-    </p>
-
-    <a class="button" href="#">
-        Download CV
-    </a>
-</section>
-
-
-<section id="contact" class="contact">
-    <h2 class="section-title">Contact</h2>
-
-    <p>
-        For academic or research-related inquiries:
-    </p>
-
-    <p style="margin-top: 10px;">
-        <strong>Email:</strong> your-email@example.com
-    </p>
-</section>
-
-
-<footer>
-    © 2026 Buyong Park · Finance & Risk Management
-</footer>
-
-</body>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link href="./_app/immutable/entry/start.zguDRWmD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/WRSyRKc7.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D4aXKTMR.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/p39Z96Fb.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.BmFtLddT.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CKhd4pyJ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/joAT5YV9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CEuH658Q.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.zLs1fUZW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D5hZTGdo.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/C0J33rC8.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/D90qeomP.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/2.Ckw_x3VX.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CSpNQevA.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/cEYjBkYU.js" rel="modulepreload">
+		<!--1uha8ag--><meta name="description" content="A personal academic profile focused on financial markets, credit risk, liquidity, and housing finance."/><!----><title>Buyong Park | Finance &amp; Risk Management</title>
+		<link href="./_app/immutable/assets/0.Bmzh37jP.css" rel="stylesheet"></head>
+<body data-sveltekit-preload-data="hover"><div style="display: contents"><!--[--><!--[0--><!--[--><a class="skip" href="#main">Skip to content</a> <div class="site-shell"><header class="site-header"><a class="site-name" href="/">Buyong Park</a> <nav aria-label="Main navigation"><ul class="nav-links"><!--[--><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><!--]--><li><a href="/cv">CV</a></li><li><a href="/resume">Résumé</a></li></ul></nav></header> <main id="main" class="home"><!--[--><header class="profile-header" id="home"><h1>Buyong Park</h1> <p class="profile-role">Finance &amp; Risk Management</p> <p class="profile-focus">Financial markets · Credit risk · Housing finance</p> <div class="profile-links"><a href="https://github.com/zed990404">GitHub ↗</a><span aria-hidden="true">/</span><a href="/cv">Curriculum Vitae</a><span aria-hidden="true">/</span><a href="/resume">Résumé</a></div> <p class="profile-intro">Exploring the interaction between financial markets, credit risk, liquidity, and housing finance.</p></header> <section class="academic-section" id="about" aria-labelledby="about-title"><h2 id="about-title" class="section-label">Biography</h2> <div class="section-content"><div class="prose"><!----><p>My background is in <strong>Real Estate Finance</strong>. I am interested in financial risk management, credit markets, and the broader dynamics connecting finance and the economy.</p>
+<p>My current focus is on how <strong>credit risk, liquidity conditions, interest rates, and housing finance</strong> interact within financial markets. These interests connect the structure of individual financial instruments with questions about market pricing and financial stability.</p>
+<p><a href="/cv">More about my background →</a></p>
+<!----></div><!----></div></section> <section class="academic-section" id="research" aria-labelledby="research-title"><h2 id="research-title" class="section-label">Research</h2> <div class="section-content"><h3 class="content-heading">Research interests</h3><p>Areas I am particularly interested in studying.</p><ul class="interest-list"><!--[--><li>Mortgage-Backed Securities</li><li>Credit Risk</li><li>Liquidity Risk</li><li>Interest Rate Risk</li><li>Housing Finance</li><li>Financial Instability</li><li>Macroeconomic Liquidity</li><li>Fixed Income Markets</li><!--]--></ul></div></section> <section class="academic-section" id="projects" aria-labelledby="projects-title"><h2 id="projects-title" class="section-label">Projects</h2> <div class="section-content"><p class="section-intro">Selected research questions and analytical projects.</p><div class="project-list"><!--[--><article class="project-row"><div class="project-heading"><h3><a href="/research/mbs-credit-risk">MBS &amp; Credit Risk</a></h3><span class="project-category">SECURITIZED MARKETS</span></div><p>How the structure of mortgage-backed securities relates to credit risk and market pricing.</p><a class="detail-link" href="/research/mbs-credit-risk">Research question ↗</a></article><article class="project-row"><div class="project-heading"><h3><a href="/research/liquidity">Liquidity Analysis</a></h3><span class="project-category">MACRO-FINANCIAL DYNAMICS</span></div><p>The relationship between macroeconomic liquidity, financial markets, and credit spreads.</p><a class="detail-link" href="/research/liquidity">Research question ↗</a></article><article class="project-row"><div class="project-heading"><h3><a href="/research/housing-finance">Housing Finance</a></h3><span class="project-category">REAL ESTATE FINANCE</span></div><p>Housing debt markets and their implications for the stability of the financial system.</p><a class="detail-link" href="/research/housing-finance">Research question ↗</a></article><article class="project-row"><div class="project-heading"><h3><a href="/research/financial-instability">Financial Instability</a></h3><span class="project-category">SYSTEMIC RISK</span></div><p>The connections between leverage, liquidity, asset prices, and financial instability.</p><a class="detail-link" href="/research/financial-instability">Research question ↗</a></article><!--]--></div></div></section> <section class="academic-section" id="skills" aria-labelledby="skills-title"><h2 id="skills-title" class="section-label">Skills</h2> <div class="section-content"><ul class="skills-list"><!--[--><li>Financial Analysis</li><li>Risk Management</li><li>Credit Risk</li><li>Fixed Income</li><li>Quantitative Methods</li><li>Financial Markets</li><li>Housing Finance</li><li>Macroeconomic Analysis</li><!--]--></ul></div></section> <section class="academic-section" id="cv" aria-labelledby="cv-title"><h2 id="cv-title" class="section-label">Documents</h2> <div class="section-content document-list"><a href="/cv"><span>Curriculum Vitae</span><span class="link-description">Detailed academic profile ↗</span></a><a href="/resume"><span>Résumé</span><span class="link-description">Concise professional overview ↗</span></a></div></section> <section class="academic-section" id="contact" aria-labelledby="contact-title"><h2 id="contact-title" class="section-label">Contact</h2> <div class="section-content"><p>For academic or research-related inquiries:</p><a href="https://github.com/zed990404">github.com/zed990404 ↗</a></div></section><!--]--><!----></main> <footer><span>© 2026 Buyong Park</span><span>Finance &amp; Risk Management</span></footer></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1kw5769 = {
+						base: new URL(".", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.zguDRWmD.js"),
+						import("./_app/immutable/entry/app.BmFtLddT.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 2],
+							data: [null,{type:"data",data:{article:{title:"Buyong Park",description:"A personal academic profile focused on financial markets, credit risk, liquidity, and housing finance.",eyebrow:"FINANCE & RISK MANAGEMENT",html:"\u003Cp>My background is in \u003Cstrong>Real Estate Finance\u003C/strong>. I am interested in financial risk management, credit markets, and the broader dynamics connecting finance and the economy.\u003C/p>\n\u003Cp>My current focus is on how \u003Cstrong>credit risk, liquidity conditions, interest rates, and housing finance\u003C/strong> interact within financial markets. These interests connect the structure of individual financial instruments with questions about market pricing and financial stability.\u003C/p>\n\u003Cp>\u003Ca href=\"/cv\">More about my background →\u003C/a>\u003C/p>\n",kind:"markdown"}},uses:{}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div></body>
 </html>
-```
